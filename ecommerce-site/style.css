@@ -1,0 +1,321 @@
+/* ========================================== */
+/* GENEL                                       */
+/* ========================================== */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  background: #f9f9f9;
+  color: #333;
+}
+
+/* ========================================== */
+/* HEADER                                      */
+/* ========================================== */
+.header {
+  background: linear-gradient(to right, #1e3a8a, #3b82f6);
+  color: #fff;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,.1);
+}
+.header nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+.header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  margin: 0 0 1rem 1rem;
+  text-align: left;
+}
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0 0 0;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+.nav-list li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 16px;
+  transition: color .2s ease;
+}
+.nav-list li a:hover {
+  color: #facc15;
+}
+.cart-btn {
+  display: flex;
+  align-items: center;
+  background: #facc15;
+  color: #1e3a8a;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+  transition: background-color .2s ease;
+}
+.cart-btn i { margin-right: .5rem; }
+.cart-btn:hover { background: #eab308; }
+
+@media (max-width: 768px) {
+  .header h1 { font-size: 1.5rem; margin: 0 0 .5rem .5rem; }
+  .nav-list { flex-wrap: wrap; gap: 15px; justify-content: center; }
+  .nav-list li a { font-size: 14px; }
+  .cart-btn { padding: 6px 12px; font-size: 14px; }
+}
+
+/* ========================================== */
+/* FİLTRELER & ARAMA                           */
+/* ========================================== */
+.filters {
+  margin: 20px auto;
+  text-align: center;
+}
+.filter-btn {
+  background: #ddd;
+  border: none;
+  padding: 10px 20px;
+  margin: 0 8px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background-color .3s ease;
+}
+.filter-btn:hover { background: #bbb; }
+.filter-btn.active { background: #0073e6; color: #fff; }
+
+.search-bar { text-align: center; margin: 20px 0; }
+#search-input {
+  width: 300px;
+  padding: 10px;
+  border: 2px solid #0073e6;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color .3s ease;
+}
+#search-input:focus { border-color: #005bb5; }
+
+/* ========================================== */
+/* ÜRÜNLER                                     */
+/* ========================================== */
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 0 20px 40px 20px;
+}
+.product-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 7px rgba(0,0,0,.1);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.product-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,.2);
+}
+.product-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  margin-bottom: 15px;
+  transition: transform .3s ease;
+}
+.product-card:hover img { transform: scale(1.1); }
+.product-card h3 { font-size: 18px; margin: 0 0 10px 0; }
+.product-card p.price { font-weight: 700; color: #0073e6; margin: 0 0 15px 0; }
+
+/* Kart içi butonlar */
+.card-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+.card-buttons button {
+  flex: 1;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  border: none;
+  transition: background-color .3s ease;
+}
+.detail-btn { background: #0073e6; color: #fff; }
+.detail-btn:hover { background: #005bb5; }
+.add-btn { background: #28a745; color: #fff; }
+.add-btn:hover { background: #1e7e34; }
+
+/* ========================================== */
+/* MODAL (ÜRÜN DETAY)                          */
+/* ========================================== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  overflow: auto;
+  background: rgba(0,0,0,.5);
+}
+.modal-content {
+  background: #fff;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+  text-align: center;
+}
+.modal-content img {
+  width: 100%;
+  max-height: 250px;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+.close {
+  position: absolute;
+  right: 15px; top: 15px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+  cursor: pointer;
+  user-select: none;
+}
+.close:hover { color: #0073e6; }
+
+/* ========================================== */
+/* SEPET PANELİ                                */
+/* ========================================== */
+.cart-section {
+  position: fixed;
+  bottom: 0; right: 0;
+  width: 350px;
+  max-height: 420px;
+  overflow-y: auto;
+  background: #fff;
+  box-shadow: 0 0 10px rgba(0,0,0,.3);
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  padding: 15px;
+  z-index: 1100;
+}
+.hidden { display: none; }
+#cart-items-list {
+  list-style: none;
+  padding: 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+#cart-items-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid #eee;
+  padding: 8px 0;
+  font-weight: 600;
+}
+/* Adet buton grubu */
+.qty-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.qty-btn {
+  background: #f1f5f9;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.qty-value {
+  min-width: 22px;
+  text-align: center;
+  display: inline-block;
+}
+.remove-btn {
+  background: #ff4d4d;
+  border: none;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background-color .3s ease;
+}
+.remove-btn:hover { background: #cc0000; }
+
+#close-cart-btn {
+  background: #0073e6;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-weight: 700;
+}
+#close-cart-btn:hover { background: #005bb5; }
+
+/* ========================================== */
+/* PRELOADER                                   */
+/* ========================================== */
+#preloader {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+.logo {
+  color: #09f;
+  font-size: 3rem;
+  font-family: "Segoe UI", sans-serif;
+  animation: zoomInOut 1.5s ease-in-out infinite;
+}
+@keyframes zoomInOut {
+  0% { transform: scale(1); opacity: .5; }
+  50% { transform: scale(1.4); opacity: 1; }
+  100% { transform: scale(1); opacity: .5; }
+}
+
+/* ========================================== */
+/* TOAST (Sepete Eklendi Bildirimi)            */
+/* ========================================== */
+#cart-notification {
+  position: fixed;
+  top: 20px; right: 20px;
+  background: #09f;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.2);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity .35s ease, transform .35s ease;
+  z-index: 2000;
+  pointer-events: none;
+}
+#cart-notification.show {
+  opacity: 1;
+  transform: translateY(0);
+}

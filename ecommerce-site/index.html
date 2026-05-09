@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>E Ticaret Sitesi</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+</head>
+<body>
+
+  <div id="preloader">
+    <h1 class="logo">Taha Yel</h1>
+  </div>
+
+  <header class="header">
+    <h1>E-Ticaret Sitemize Hoşgeldiniz</h1>
+    <nav>
+      <ul class="nav-list">
+        <li><a href="#">Anasayfa</a></li>
+        <li><a href="#">Ürünler</a></li>
+        <li><a href="#">Hakkımızda</a></li>
+        <li><a href="#">İletişim</a></li>
+        <li>
+          <button id="cart-btn" class="cart-btn">
+            <i class="fas fa-shopping-cart"></i> SEPET (<span id="cart-count">0</span>)
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+  <section class="filters">
+    <button class="filter-btn active" data-category="all">Tüm Ürünler</button>
+    <button class="filter-btn" data-category="elektronik">Elektronik</button>
+    <button class="filter-btn" data-category="giyim">Giyim</button>
+    <button class="filter-btn" data-category="kitap">Kitap</button>
+  </section>
+
+  <section class="search-bar">
+    <input type="text" id="search-input" placeholder="Ürün ara..."/>
+  </section>
+  <main>
+    <section id="product-list" class="product-list">
+     
+    </section>
+  </main>
+
+  <div id="product-modal" class="modal">
+    <div class="modal-content">
+      <span id="modal-close" class="close">&times;</span>
+      <h2 id="modal-title">Ürün Adı</h2>
+      <img id="modal-image" src="" alt="Ürün Görseli"/>
+      <p id="modal-description">Ürün açıklaması burada olacak.</p>
+      <p id="modal-price"></p>
+      <button id="modal-add-cart">Sepete Ekle</button>
+    </div>
+  </div>
+
+  <section id="cart-section" class="cart-section hidden">
+    <h2>Sepetinizdeki Ürünler</h2>
+    <ul id="cart-items-list"></ul>
+    <p id="cart-total" style="font-weight: bold; margin-top: 10px;"></p>
+    <button id="close-cart-btn">Sepeti Kapat</button>
+  </section>
+
+  
+  <div id="cart-notification">Ürün sepete eklendi ✅</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
